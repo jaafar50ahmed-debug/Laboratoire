@@ -17,6 +17,7 @@ import {
     Select,
     MenuItem,
     Pagination,
+    Avatar,
 } from "@mui/material";
 import { Link } from "react-router-dom";
 import SearchIcon from "@mui/icons-material/Search";
@@ -262,26 +263,22 @@ export default function ResearchersPage() {
                                             },
                                         }}
                                     >
-                                        {/* Avatar avec bordure accent */}
+                                        {/* Avatar avec initiales en fallback si image absente ou cassée */}
                                         <Box sx={{ position: "relative", flexShrink: 0 }}>
-                                            <Box
-                                                component="img"
-                                                src={
-                                                    user.image
-                                                        ? `http://backend_labo.test/storage/${user.image}`
-                                                        : "/avatar.jpeg"
-                                                }
+                                            <Avatar
+                                                src={user.image_url || (user.image ? `http://backend_labo.test/storage/${user.image}` : undefined)}
                                                 alt={`${user.first_name} ${user.last_name}`}
                                                 sx={{
                                                     width: 72,
                                                     height: 72,
-                                                    borderRadius: "50%",
-                                                    objectFit: "cover",
-                                                    display: "block",
                                                     border: `2.5px solid ${accent}`,
-                                                    opacity: 0.95,
+                                                    bgcolor: accent,
+                                                    fontSize: "1.2rem",
+                                                    fontWeight: 600,
                                                 }}
-                                            />
+                                            >
+                                                {(user.first_name?.[0] || "")}{(user.last_name?.[0] || "")}
+                                            </Avatar>
                                         </Box>
 
                                         {/* Infos */}

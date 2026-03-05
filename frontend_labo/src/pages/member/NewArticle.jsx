@@ -41,7 +41,7 @@ export default function NewArticle() {
     };
 
     return (
-        <Container maxWidth="lg" sx={{ py: 4 }}>
+        <Container maxWidth="xl" sx={{ py: 4, px: { xs: 2, md: 4 } }}>
             <Typography variant="h4" component="h1" gutterBottom fontWeight="bold" sx={{ mb: 4 }}>
                 Nouvel Article
             </Typography>
@@ -52,7 +52,7 @@ export default function NewArticle() {
                 </Alert>
             )}
 
-            <Paper sx={{ p: 4 }}>
+            <Paper sx={{ p: { xs: 3, md: 5 }, maxWidth: 900, mx: "auto" }}>
                 <Box component="form" onSubmit={handleSubmit}>
                     <TextField
                         fullWidth
@@ -71,13 +71,18 @@ export default function NewArticle() {
                         onChange={(e) => setFormData({ ...formData, content: e.target.value })}
                         required
                         multiline
-                        rows={15}
-                        placeholder="Rédigez votre article ici..."
-                        sx={{ mb: 2 }}
+                        minRows={20}
+                        maxRows={40}
+                        placeholder="Rédigez votre article ici… Les retours à la ligne seront conservés. Les liens (https://…) seront cliquables automatiquement."
+                        sx={{
+                            mb: 2,
+                            "& .MuiInputBase-root": { alignItems: "flex-start" },
+                            "& textarea": { lineHeight: 1.7, minHeight: 400 },
+                        }}
                     />
 
                     <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 3 }}>
-                        {formData.content.length} caractères
+                        {formData.content.length} caractères · Les sauts de ligne et liens URL sont conservés
                     </Typography>
 
                     <Box sx={{ display: 'flex', gap: 2 }}>

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { projects } from "../services/api";
-
+import RichTextContent from "../components/RichTextContent";
 import {
     Container,
     Typography,
@@ -206,13 +206,10 @@ export default function ProjectDetails() {
                                     </Typography>
 
                                     {group.description && (
-                                        <Typography
-                                            variant="body2"
-                                            color="text.secondary"
-                                            sx={{ mt: 1 }}
-                                        >
-                                            {group.description}
-                                        </Typography>
+                                        <RichTextContent
+                                            text={group.description}
+                                            sx={{ mt: 1, fontSize: "0.875rem", color: "text.secondary", "& a": { color: "primary.main" } }}
+                                        />
                                     )}
                                 </>
                             ) : (

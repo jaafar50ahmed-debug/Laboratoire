@@ -13,6 +13,7 @@ import ManageProjects from './pages/admin/ManageProjects';
 import MemberDashboard from './pages/member/Dashboard';
 import MyArticles from './pages/member/MyArticles';
 import NewArticle from './pages/member/NewArticle';
+import EditArticle from './pages/member/EditArticle';
 import Contacts from './pages/admin/Contatcs';
 import ProjectsPage from './pages/ProjectsPage';
 import ProjectDetails from './pages/ProjectDetails';
@@ -44,6 +45,11 @@ function App() {
 
             <Route path="articles" element={<ArticlesPage />} />
             <Route path="articles/:id" element={<ArticleDetails />} />
+            <Route path="articles/:id/edit" element={
+              <ProtectedRoute>
+                <EditArticle />
+              </ProtectedRoute>
+            } />
 
             <Route path="/researchers" element={<ResearchersPage />} />
             <Route path="/researchers/:id" element={<ResearcherDetails />} />

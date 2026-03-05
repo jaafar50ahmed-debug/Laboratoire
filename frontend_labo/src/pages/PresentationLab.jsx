@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import {
     Container, Box, Typography, Grid, Card, CardContent,
     Paper, Accordion, AccordionSummary, AccordionDetails,
-    List, ListItem, ListItemIcon, ListItemText, Divider, Avatar, Button
+    List, ListItem, ListItemIcon, ListItemText, Divider, Button
 } from '@mui/material';
 import {
     ExpandMore as ExpandMoreIcon,
@@ -28,14 +28,14 @@ const topoBg = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg
 /* ── Titre de section réutilisable ── */
 function SectionTitle({ children, light = false }) {
     return (
-        <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mb: 3 }}>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mb: 2 }}>
             <Box sx={{
-                width: 4, height: 30, borderRadius: 2, flexShrink: 0,
+                width: 4, height: 26, borderRadius: 2, flexShrink: 0,
                 background: light
                     ? "linear-gradient(180deg, #90caf9, #e3f2fd)"
                     : `linear-gradient(180deg, ${accent}, ${navy})`,
             }} />
-            <Typography variant="h4" fontWeight={700}
+            <Typography variant="h5" fontWeight={700}
                 sx={{ color: light ? "white" : navy, letterSpacing: "-0.01em" }}>
                 {children}
             </Typography>
@@ -48,10 +48,10 @@ const PresentationLabPage = () => {
     const handleChange = (panel) => (_, isExpanded) => setExpanded(isExpanded ? panel : false);
 
     const missions = [
-        { icon: <ScienceIcon sx={{ fontSize: 28 }} />, title: "Recherche Scientifique", description: "Conduire des recherches de pointe dans le domaine de la modélisation géologique et hydrologique", color: accent },
-        { icon: <SchoolIcon sx={{ fontSize: 28 }} />, title: "Formation Doctorale", description: "Former la nouvelle génération de chercheurs et d'experts en sciences de la terre", color: "#2e7d32" },
-        { icon: <PublicIcon sx={{ fontSize: 28 }} />, title: "Collaboration Internationale", description: "Développer des partenariats avec des institutions de recherche prestigieuses", color: "#ed6c02" },
-        { icon: <MenuBookIcon sx={{ fontSize: 28 }} />, title: "Publication Scientifique", description: "Diffuser nos découvertes dans des revues scientifiques de renommée internationale", color: "#7b1fa2" },
+        { icon: <ScienceIcon sx={{ fontSize: 24 }} />, title: "Recherche Scientifique", description: "Conduire des recherches de pointe dans le domaine de la modélisation géologique et hydrologique", color: accent },
+        { icon: <SchoolIcon sx={{ fontSize: 24 }} />, title: "Formation Doctorale", description: "Former la nouvelle génération de chercheurs et d'experts en sciences de la terre", color: "#2e7d32" },
+        { icon: <PublicIcon sx={{ fontSize: 24 }} />, title: "Collaboration Internationale", description: "Développer des partenariats avec des institutions de recherche prestigieuses", color: "#ed6c02" },
+        { icon: <MenuBookIcon sx={{ fontSize: 24 }} />, title: "Publication Scientifique", description: "Diffuser nos découvertes dans des revues scientifiques de renommée internationale", color: "#7b1fa2" },
     ];
 
     const axes = [
@@ -62,10 +62,10 @@ const PresentationLabPage = () => {
     ];
 
     const stats = [
-        { number: "25+", label: "Chercheurs permanents", icon: <PeopleIcon sx={{ fontSize: 28 }} /> },
-        { number: "50+", label: "Doctorants", icon: <SchoolIcon sx={{ fontSize: 28 }} /> },
-        { number: "100+", label: "Publications", icon: <MenuBookIcon sx={{ fontSize: 28 }} /> },
-        { number: "15+", label: "Projets de recherche", icon: <IdeaIcon sx={{ fontSize: 28 }} /> },
+        { number: "25+", label: "Chercheurs permanents", icon: <PeopleIcon sx={{ fontSize: 24 }} /> },
+        { number: "50+", label: "Doctorants", icon: <SchoolIcon sx={{ fontSize: 24 }} /> },
+        { number: "100+", label: "Publications", icon: <MenuBookIcon sx={{ fontSize: 24 }} /> },
+        { number: "15+", label: "Projets de recherche", icon: <IdeaIcon sx={{ fontSize: 24 }} /> },
     ];
 
     const equipements = [
@@ -86,66 +86,57 @@ const PresentationLabPage = () => {
             minHeight: "100vh",
         }}>
 
-            {/* ══════════════════════════════════════════
-                HERO BANNER avec image
-            ══════════════════════════════════════════ */}
+            {/* ── HERO ── */}
             <Box sx={{
                 position: "relative",
-                height: { xs: 280, md: 380 },
+                height: { xs: 200, md: 280 },
                 overflow: "hidden",
                 display: "flex",
                 alignItems: "center",
             }}>
-                {/* Image de fond */}
                 <Box sx={{
                     position: "absolute", inset: 0,
                     backgroundImage: "url('/travail.jpeg')",
-                    backgroundSize: "cover",
-                    backgroundPosition: "center",
-                    zIndex: 0,
+                    backgroundSize: "cover", backgroundPosition: "center", zIndex: 0,
                 }} />
-                {/* Overlay dégradé bleu marine */}
                 <Box sx={{
                     position: "absolute", inset: 0,
                     background: `linear-gradient(120deg, rgba(13,45,74,0.88) 0%, rgba(26,58,92,0.75) 60%, rgba(41,121,184,0.5) 100%)`,
                     zIndex: 1,
                 }} />
-                {/* Courbes topo en overlay blanc */}
                 <Box sx={{
                     position: "absolute", inset: 0, zIndex: 2,
-                    backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cstyle%3Epath%7Bfill:none;stroke:rgba(255,255,255,0.06);stroke-width:1%7D%3C/style%3E%3Cpath d='M-50,350 Q80,260 180,350 T430,350 T680,350 T930,350'/%3E%3Cpath d='M-50,250 Q100,160 200,250 T460,250 T720,250'/%3E%3Cpath d='M-50,450 Q100,360 200,450 T460,450 T720,450'/%3E%3Cpath d='M-50,150 Q140,60 260,150 T520,150'/%3E%3Cpath d='M-50,550 Q140,460 260,550 T520,550'/%3E%3C/svg%3E")`,
+                    backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cstyle%3Epath%7Bfill:none;stroke:rgba(255,255,255,0.06);stroke-width:1%7D%3C/style%3E%3Cpath d='M-50,350 Q80,260 180,350 T430,350 T680,350 T930,350'/%3E%3Cpath d='M-50,250 Q100,160 200,250 T460,250 T720,250'/%3E%3Cpath d='M-50,450 Q100,360 200,450 T460,450 T720,450'/%3E%3C/svg%3E")`,
                     backgroundSize: "700px 700px", backgroundRepeat: "repeat",
                 }} />
-
                 <Container maxWidth="lg" sx={{ position: "relative", zIndex: 3 }}>
-                    <Box sx={{ display: "flex", alignItems: "center", gap: 3 }}>
+                    <Box sx={{ display: "flex", alignItems: "center", gap: 2.5 }}>
                         <Box sx={{
-                            width: 72, height: 72, borderRadius: 3, flexShrink: 0,
+                            width: 60, height: 60, borderRadius: 3, flexShrink: 0,
                             backgroundColor: "rgba(255,255,255,0.15)",
                             border: "2px solid rgba(255,255,255,0.3)",
                             backdropFilter: "blur(8px)",
                             display: "flex", alignItems: "center", justifyContent: "center",
                         }}>
-                            <ScienceIcon sx={{ fontSize: 40, color: "white" }} />
+                            <ScienceIcon sx={{ fontSize: 34, color: "white" }} />
                         </Box>
                         <Box>
                             <Typography variant="caption" sx={{
                                 color: "rgba(255,255,255,0.65)", letterSpacing: "0.18em",
-                                textTransform: "uppercase", fontSize: "0.72rem", display: "block", mb: 0.5,
+                                textTransform: "uppercase", fontSize: "0.7rem", display: "block", mb: 0.3,
                             }}>
                                 Université de Sfax · Tunisie
                             </Typography>
                             <Typography variant="h3" fontWeight={700} sx={{
                                 color: "white", lineHeight: 1.15,
-                                fontSize: { xs: "1.6rem", md: "2.4rem" },
+                                fontSize: { xs: "1.4rem", md: "2rem" },
                                 textShadow: "0 2px 16px rgba(0,0,0,0.3)",
                             }}>
                                 Laboratoire MSGH
                             </Typography>
                             <Typography variant="h6" sx={{
-                                color: "rgba(255,255,255,0.8)", mt: 0.5,
-                                fontSize: { xs: "0.9rem", md: "1.1rem" },
-                                fontWeight: 400,
+                                color: "rgba(255,255,255,0.8)", mt: 0.3,
+                                fontSize: { xs: "0.85rem", md: "1rem" }, fontWeight: 400,
                             }}>
                                 Modélisation des Systèmes Géologiques et Hydrologiques
                             </Typography>
@@ -154,50 +145,41 @@ const PresentationLabPage = () => {
                 </Container>
             </Box>
 
-            <Container maxWidth="lg" sx={{ py: 5 }}>
+            <Container maxWidth="lg" sx={{ py: 3 }}>
 
-                {/* ══════════════════════════════════════════
-                    PRÉSENTATION GÉNÉRALE + image côte à côte
-                ══════════════════════════════════════════ */}
+                {/* ── PRÉSENTATION + image ── */}
                 <Paper elevation={0} sx={{
-                    borderRadius: 3, mb: 4, overflow: "hidden",
+                    borderRadius: 3, mb: 3, overflow: "hidden",
                     backgroundColor: "rgba(255,255,255,0.92)",
                     border: "1px solid rgba(41,121,184,0.13)",
                     boxShadow: "0 2px 16px rgba(26,58,92,0.08)",
                 }}>
                     <Grid container>
-                        {/* Texte */}
-                        <Grid item xs={12} md={7}>
-                            <Box sx={{ p: { xs: 3, md: 5 } }}>
+                        <Grid size={{ xs: 12, md: 7 }}>
+                            <Box sx={{ p: { xs: 2.5, md: 4 } }}>
                                 <SectionTitle>Présentation du Laboratoire</SectionTitle>
-
-                                <Typography variant="body1" paragraph sx={{ lineHeight: 1.85, color: "#4a6070", fontSize: "0.95rem" }}>
+                                <Typography variant="body1" paragraph sx={{ lineHeight: 1.75, color: "#4a6070", fontSize: "0.92rem", mb: 1.5 }}>
                                     Le <strong style={{ color: navy }}>Laboratoire de Modélisation des Systèmes Géologiques et Hydrologiques (MSGH)</strong> est une unité de recherche rattachée à l'Université de Sfax, créée en 2016. Notre laboratoire s'est imposé comme un acteur majeur dans le domaine des géosciences en Tunisie et dans la région méditerranéenne.
                                 </Typography>
-                                <Typography variant="body1" paragraph sx={{ lineHeight: 1.85, color: "#4a6070", fontSize: "0.95rem" }}>
+                                <Typography variant="body1" paragraph sx={{ lineHeight: 1.75, color: "#4a6070", fontSize: "0.92rem", mb: 1.5 }}>
                                     Nos travaux de recherche s'articulent autour de la compréhension et de la modélisation des processus géologiques et hydrologiques, combinant observations de terrain, analyses en laboratoire et modélisation numérique avancée.
                                 </Typography>
-                                <Typography variant="body1" sx={{ lineHeight: 1.85, color: "#4a6070", fontSize: "0.95rem" }}>
+                                <Typography variant="body1" sx={{ lineHeight: 1.75, color: "#4a6070", fontSize: "0.92rem" }}>
                                     Le laboratoire accueille une communauté dynamique de chercheurs permanents, doctorants et chercheurs associés, tous animés par la passion de la découverte scientifique.
                                 </Typography>
                             </Box>
                         </Grid>
-
-                        {/* Image */}
-                        <Grid item xs={12} md={5}>
+                        <Grid size={{ xs: 12, md: 5 }}>
                             <Box sx={{
-                                height: { xs: 220, md: "100%" },
-                                minHeight: { md: 340 },
-                                position: "relative",
-                                overflow: "hidden",
+                                height: { xs: 180, md: "100%" },
+                                minHeight: { md: 280 },
+                                position: "relative", overflow: "hidden",
                             }}>
                                 <Box sx={{
                                     position: "absolute", inset: 0,
                                     backgroundImage: "url('/nature.jpg')",
-                                    backgroundSize: "cover",
-                                    backgroundPosition: "center",
+                                    backgroundSize: "cover", backgroundPosition: "center",
                                 }} />
-                                {/* Overlay dégradé gauche pour fondu */}
                                 <Box sx={{
                                     position: "absolute", inset: 0,
                                     background: { xs: "linear-gradient(to bottom, transparent 60%, rgba(255,255,255,0.95))", md: "linear-gradient(to right, rgba(255,255,255,0.6), transparent)" },
@@ -208,9 +190,9 @@ const PresentationLabPage = () => {
                 </Paper>
 
                 {/* ── Statistiques ── */}
-                <Grid container spacing={2.5} sx={{ mb: 4 }}>
+                <Grid container spacing={2} sx={{ mb: 3 }}>
                     {stats.map((stat, i) => (
-                        <Grid item xs={6} md={3} key={i}>
+                        <Grid size={{ xs: 6, md: 3 }} key={i}>
                             <Card elevation={0} sx={{
                                 textAlign: "center", borderRadius: 3,
                                 backgroundColor: "rgba(255,255,255,0.92)",
@@ -223,19 +205,19 @@ const PresentationLabPage = () => {
                                     boxShadow: "0 6px 24px rgba(26,58,92,0.13)",
                                 },
                             }}>
-                                <CardContent sx={{ py: 3 }}>
+                                <CardContent sx={{ py: 2, "&:last-child": { pb: 2 } }}>
                                     <Box sx={{
-                                        width: 48, height: 48, borderRadius: 2, mx: "auto", mb: 1.5,
+                                        width: 40, height: 40, borderRadius: 2, mx: "auto", mb: 1,
                                         backgroundColor: "rgba(41,121,184,0.1)",
                                         display: "flex", alignItems: "center", justifyContent: "center",
                                         color: accent,
                                     }}>
                                         {stat.icon}
                                     </Box>
-                                    <Typography variant="h3" fontWeight={800} sx={{ color: navy, fontSize: "2rem" }}>
+                                    <Typography variant="h4" fontWeight={800} sx={{ color: navy, fontSize: "1.7rem", lineHeight: 1 }}>
                                         {stat.number}
                                     </Typography>
-                                    <Typography variant="body2" sx={{ color: "#607d9a", mt: 0.5, fontSize: "0.8rem" }}>
+                                    <Typography variant="body2" sx={{ color: "#607d9a", mt: 0.4, fontSize: "0.78rem" }}>
                                         {stat.label}
                                     </Typography>
                                 </CardContent>
@@ -244,14 +226,12 @@ const PresentationLabPage = () => {
                     ))}
                 </Grid>
 
-                {/* ══════════════════════════════════════════
-                    NOS MISSIONS
-                ══════════════════════════════════════════ */}
-                <Box sx={{ mb: 4 }}>
+                {/* ── NOS MISSIONS ── */}
+                <Box sx={{ mb: 3 }}>
                     <SectionTitle>Nos Missions</SectionTitle>
-                    <Grid container spacing={2.5}>
+                    <Grid container spacing={2}>
                         {missions.map((mission, i) => (
-                            <Grid item xs={12} md={6} key={i}>
+                            <Grid size={{ xs: 12, md: 6 }} key={i}>
                                 <Card elevation={0} sx={{
                                     height: "100%", borderRadius: 3,
                                     backgroundColor: "rgba(255,255,255,0.92)",
@@ -264,10 +244,10 @@ const PresentationLabPage = () => {
                                         boxShadow: "0 6px 24px rgba(26,58,92,0.12)",
                                     },
                                 }}>
-                                    <CardContent sx={{ p: 3 }}>
-                                        <Box sx={{ display: "flex", alignItems: "flex-start", gap: 2 }}>
+                                    <CardContent sx={{ p: 2.5 }}>
+                                        <Box sx={{ display: "flex", alignItems: "flex-start", gap: 1.5 }}>
                                             <Box sx={{
-                                                width: 48, height: 48, borderRadius: 2, flexShrink: 0,
+                                                width: 40, height: 40, borderRadius: 2, flexShrink: 0,
                                                 backgroundColor: `${mission.color}18`,
                                                 display: "flex", alignItems: "center", justifyContent: "center",
                                                 color: mission.color,
@@ -275,10 +255,10 @@ const PresentationLabPage = () => {
                                                 {mission.icon}
                                             </Box>
                                             <Box>
-                                                <Typography fontWeight={700} sx={{ color: navy, mb: 0.5, fontSize: "0.97rem" }}>
+                                                <Typography fontWeight={700} sx={{ color: navy, mb: 0.4, fontSize: "0.93rem" }}>
                                                     {mission.title}
                                                 </Typography>
-                                                <Typography variant="body2" sx={{ color: "#607d9a", lineHeight: 1.65, fontSize: "0.83rem" }}>
+                                                <Typography variant="body2" sx={{ color: "#607d9a", lineHeight: 1.6, fontSize: "0.82rem" }}>
                                                     {mission.description}
                                                 </Typography>
                                             </Box>
@@ -290,23 +270,19 @@ const PresentationLabPage = () => {
                     </Grid>
                 </Box>
 
-                {/* ══════════════════════════════════════════
-                    AXES DE RECHERCHE — fond bleu marine
-                ══════════════════════════════════════════ */}
+                {/* ── AXES DE RECHERCHE — fond bleu marine ── */}
                 <Box sx={{
-                    position: "relative", borderRadius: 3, overflow: "hidden",
-                    mb: 4,
+                    position: "relative", borderRadius: 3, overflow: "hidden", mb: 3,
                     background: `linear-gradient(160deg, ${navy} 0%, #0d2d4a 100%)`,
                     boxShadow: "0 4px 24px rgba(26,58,92,0.18)",
                 }}>
-                    {/* Topo overlay */}
                     <Box sx={{
                         position: "absolute", inset: 0, zIndex: 0,
                         backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cstyle%3Epath%7Bfill:none;stroke:rgba(255,255,255,0.05);stroke-width:1%7D%3C/style%3E%3Cpath d='M-50,350 Q80,260 180,350 T430,350 T680,350 T930,350'/%3E%3Cpath d='M-50,250 Q100,160 200,250 T460,250 T720,250'/%3E%3Cpath d='M-50,450 Q100,360 200,450 T460,450 T720,450'/%3E%3C/svg%3E")`,
                         backgroundSize: "700px 700px", backgroundRepeat: "repeat",
                     }} />
 
-                    <Box sx={{ position: "relative", zIndex: 1, p: { xs: 3, md: 5 } }}>
+                    <Box sx={{ position: "relative", zIndex: 1, p: { xs: 2.5, md: 4 } }}>
                         <SectionTitle light>Axes de Recherche</SectionTitle>
 
                         {axes.map((axe) => (
@@ -316,7 +292,7 @@ const PresentationLabPage = () => {
                                 onChange={handleChange(axe.id)}
                                 elevation={0}
                                 sx={{
-                                    mb: 1.5,
+                                    mb: 1,
                                     borderRadius: "10px !important",
                                     overflow: "hidden",
                                     backgroundColor: expanded === axe.id
@@ -332,31 +308,31 @@ const PresentationLabPage = () => {
                             >
                                 <AccordionSummary
                                     expandIcon={<ExpandMoreIcon sx={{ color: "white" }} />}
-                                    sx={{ py: 0.5 }}
+                                    sx={{ py: 0, minHeight: "48px !important", "& .MuiAccordionSummary-content": { my: "10px" } }}
                                 >
-                                    <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-                                        <StarIcon sx={{ color: "#90caf9", fontSize: 20, flexShrink: 0 }} />
+                                    <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
+                                        <StarIcon sx={{ color: "#90caf9", fontSize: 18, flexShrink: 0 }} />
                                         <Box>
-                                            <Typography fontWeight={700} sx={{ color: "white", fontSize: "0.97rem" }}>
+                                            <Typography fontWeight={700} sx={{ color: "white", fontSize: "0.93rem", lineHeight: 1.2 }}>
                                                 {axe.title}
                                             </Typography>
-                                            <Typography variant="body2" sx={{ color: "rgba(255,255,255,0.55)", fontSize: "0.8rem" }}>
+                                            <Typography variant="body2" sx={{ color: "rgba(255,255,255,0.55)", fontSize: "0.78rem" }}>
                                                 {axe.description}
                                             </Typography>
                                         </Box>
                                     </Box>
                                 </AccordionSummary>
-                                <AccordionDetails sx={{ pt: 0, pb: 2 }}>
-                                    <Divider sx={{ borderColor: "rgba(255,255,255,0.1)", mb: 1.5 }} />
-                                    <List dense>
+                                <AccordionDetails sx={{ pt: 0, pb: 1.5 }}>
+                                    <Divider sx={{ borderColor: "rgba(255,255,255,0.1)", mb: 1 }} />
+                                    <List dense disablePadding>
                                         {axe.details.map((detail, idx) => (
-                                            <ListItem key={idx} sx={{ py: 0.4 }}>
-                                                <ListItemIcon sx={{ minWidth: 32 }}>
-                                                    <CheckIcon sx={{ color: "#81c784", fontSize: 17 }} />
+                                            <ListItem key={idx} sx={{ py: 0.2 }}>
+                                                <ListItemIcon sx={{ minWidth: 28 }}>
+                                                    <CheckIcon sx={{ color: "#81c784", fontSize: 15 }} />
                                                 </ListItemIcon>
                                                 <ListItemText
                                                     primary={detail}
-                                                    primaryTypographyProps={{ variant: "body2", sx: { color: "rgba(255,255,255,0.8)", fontSize: "0.83rem" } }}
+                                                    primaryTypographyProps={{ variant: "body2", sx: { color: "rgba(255,255,255,0.8)", fontSize: "0.82rem" } }}
                                                 />
                                             </ListItem>
                                         ))}
@@ -367,9 +343,7 @@ const PresentationLabPage = () => {
                     </Box>
                 </Box>
 
-                {/* ══════════════════════════════════════════
-                    ÉQUIPEMENTS + image côte à côte
-                ══════════════════════════════════════════ */}
+                {/* ── ÉQUIPEMENTS + image ── */}
                 <Paper elevation={0} sx={{
                     borderRadius: 3, overflow: "hidden",
                     backgroundColor: "rgba(255,255,255,0.92)",
@@ -377,11 +351,10 @@ const PresentationLabPage = () => {
                     boxShadow: "0 2px 16px rgba(26,58,92,0.08)",
                 }}>
                     <Grid container>
-                        {/* Image */}
-                        <Grid item xs={12} md={4}>
+                        <Grid size={{ xs: 12, md: 4 }}>
                             <Box sx={{
-                                height: { xs: 200, md: "100%" },
-                                minHeight: { md: 380 },
+                                height: { xs: 160, md: "100%" },
+                                minHeight: { md: 300 },
                                 position: "relative", overflow: "hidden",
                             }}>
                                 <Box sx={{
@@ -396,17 +369,16 @@ const PresentationLabPage = () => {
                             </Box>
                         </Grid>
 
-                        {/* Contenu */}
-                        <Grid item xs={12} md={8}>
-                            <Box sx={{ p: { xs: 3, md: 5 } }}>
+                        <Grid size={{ xs: 12, md: 8 }}>
+                            <Box sx={{ p: { xs: 2.5, md: 4 } }}>
                                 <SectionTitle>Équipements et Infrastructures</SectionTitle>
 
-                                <Grid container spacing={1.5} sx={{ mb: 4 }}>
+                                <Grid container spacing={1} sx={{ mb: 3 }}>
                                     {equipements.map((eq, i) => (
-                                        <Grid item xs={12} sm={6} key={i}>
+                                        <Grid size={{ xs: 12, sm: 6 }} key={i}>
                                             <Box sx={{
-                                                display: "flex", alignItems: "center", gap: 1.5,
-                                                p: 1.5, borderRadius: 2,
+                                                display: "flex", alignItems: "center", gap: 1.2,
+                                                p: 1.2, borderRadius: 2,
                                                 backgroundColor: "rgba(41,121,184,0.05)",
                                                 border: "1px solid rgba(41,121,184,0.1)",
                                                 transition: "all 0.2s ease",
@@ -415,8 +387,8 @@ const PresentationLabPage = () => {
                                                     borderColor: `rgba(41,121,184,0.3)`,
                                                 },
                                             }}>
-                                                <CheckIcon sx={{ color: accent, fontSize: 18, flexShrink: 0 }} />
-                                                <Typography variant="body2" sx={{ color: navy, fontSize: "0.83rem", fontWeight: 500 }}>
+                                                <CheckIcon sx={{ color: accent, fontSize: 16, flexShrink: 0 }} />
+                                                <Typography variant="body2" sx={{ color: navy, fontSize: "0.82rem", fontWeight: 500 }}>
                                                     {eq}
                                                 </Typography>
                                             </Box>
@@ -428,11 +400,11 @@ const PresentationLabPage = () => {
                                     component={Link}
                                     to="/articles"
                                     variant="contained"
-                                    size="large"
+                                    size="medium"
                                     endIcon={<ArrowForwardIcon />}
                                     sx={{
                                         textTransform: "none", fontWeight: 600, borderRadius: 2,
-                                        backgroundColor: navy, px: 3, py: 1.2,
+                                        backgroundColor: navy, px: 2.5, py: 1,
                                         "&:hover": { backgroundColor: "#1e4976" },
                                         boxShadow: "none",
                                     }}

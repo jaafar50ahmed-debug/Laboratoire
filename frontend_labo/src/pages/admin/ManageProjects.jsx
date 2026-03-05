@@ -22,6 +22,7 @@ import {
     Tab,
     Tooltip,
 } from '@mui/material';
+import RichTextContent from '../../components/RichTextContent';
 import {
     Add as AddIcon,
     Edit as EditIcon,
@@ -189,9 +190,10 @@ export default function ManageProjects() {
                                     <Chip label={statusLabels[project.status]} color={statusColors[project.status]} size="small" />
                                 </Box>
                                 {project.description && (
-                                    <Typography variant="body2" color="text.secondary" paragraph>
-                                        {project.description}
-                                    </Typography>
+                                    <RichTextContent
+                                        text={project.description}
+                                        sx={{ fontSize: '0.875rem', color: 'text.secondary', mb: 2 }}
+                                    />
                                 )}
                                 <Box sx={{ display: 'flex', gap: 2, mt: 2 }}>
                                     {project.start_date && (
@@ -247,9 +249,10 @@ export default function ManageProjects() {
                                 {expandedId === project.id && (
                                     <Box sx={{ mt: 1.5, pl: 1 }}>
                                         {project.group.description && (
-                                            <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
-                                                {project.group.description}
-                                            </Typography>
+                                            <RichTextContent
+                                                text={project.group.description}
+                                                sx={{ fontSize: '0.875rem', color: 'text.secondary', mb: 1.5 }}
+                                            />
                                         )}
                                         {(project.group.users ?? []).length > 0 ? (
                                             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
@@ -286,7 +289,7 @@ export default function ManageProjects() {
             </Box>
 
             {/* Dialog projet (inchangé) */}
-            <Dialog open={openDialog} onClose={handleCloseDialog} maxWidth="sm" fullWidth>
+            <Dialog open={openDialog} onClose={handleCloseDialog} maxWidth="md" fullWidth>
                 <DialogTitle>
                     {editingId ? 'Modifier le projet' : 'Nouveau projet'}
                 </DialogTitle>
@@ -305,7 +308,8 @@ export default function ManageProjects() {
                             value={formData.description}
                             onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                             multiline
-                            rows={4}
+                            minRows={6}
+                            placeholder="Retours à la ligne et liens (https://…) conservés"
                         />
                         <Grid container spacing={2}>
                             <Grid item xs={12} sm={4}>
@@ -378,7 +382,8 @@ export default function ManageProjects() {
                                 value={groupForm.description}
                                 onChange={(e) => setGroupForm({ ...groupForm, description: e.target.value })}
                                 multiline
-                                rows={3}
+                                minRows={5}
+                                placeholder="Retours à la ligne et liens conservés"
                             />
                         </Box>
                     )}

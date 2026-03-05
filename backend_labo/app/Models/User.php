@@ -24,12 +24,15 @@ class User extends Authenticatable
         'grade',
         'password',
         'is_active',
+        'image',
     ];
 
     protected $hidden = [
         'password',
         'remember_token',
     ];
+
+    protected $appends = ['image_url'];
 
     protected $casts = [
         'is_active' => 'boolean',
@@ -85,5 +88,16 @@ class User extends Authenticatable
     public function getFullNameAttribute()
     {
         return "{$this->first_name} {$this->last_name}";
+    }
+
+    /**
+     * URL complète de l'image (utilise le host de la requête pour éviter les erreurs)
+     */
+    public function getImageUrlAttribute()
+    {
+        if (!$this->image) {
+            return null;
+        }
+        return url('storage/' . ltrim($this->image, '/'));
     }
 }

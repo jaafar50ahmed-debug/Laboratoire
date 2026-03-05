@@ -82,6 +82,10 @@ class AdminController extends Controller
             'active_projects'    => \App\Models\Project::where('status', 'active')->count(),
             'total_articles'     => \App\Models\Article::count(),
             'published_articles' => \App\Models\Article::whereNotNull('published_at')->count(),
+            'total_contacts'     => Contact::count(),
+            'nouveau_contacts'   => Contact::where(function ($q) {
+                $q->whereNull('status')->orWhere('status', '!=', 'traite');
+            })->count(),
         ]);
     }
 
